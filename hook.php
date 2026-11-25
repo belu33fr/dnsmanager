@@ -310,53 +310,57 @@ function plugin_dnsmanager_migrate(): void
  * @see https://github.com/glpi-project/glpi/issues/8449
  */
 /**
- * Hook redefine_menus : déplace l'entrée native « Domaines » du menu Gestion vers « Gestion DNS ».
+ * Hook redefine_menus : met le menu « Gestion DNS » juste APRÈS « Gestion » dans la barre latérale (GLPI
+ * ajoute les menus de plugin à la fin de la liste), et déplace dans « Gestion DNS » l'entrée native
+ * « Domaines » de « Gestion ».
  *
- * L'entrée est DÉPLACÉE avec tout son contenu (liens, sous-pages : enregistrements, types…),
- * pas simplement masquée, pour que ces sous-pages restent accessibles. Elle n'est déplacée
- * que pour les utilisateurs qui voient notre entrée « Domaines » (droit GLPI sur les domaines) :
- * les autres ne sont pas concernés.
+ * L'entrée « Domaines » est DÉPLACÉE avec tout son contenu (liens, sous-pages : enregistrements, types…),
+ * pas simplement masquée, pour que ces sous-pages restent accessibles. Elle n'est déplacée que pour les
+ * utilisateurs qui voient notre entrée « Domaines » (droit GLPI sur les domaines) : les autres ne sont pas
+ * concernés.
  */
 function plugin_dnsmanager_redefine_menus($menu)
 {
-    if (!is_array($menu) || !isset($menu[Menu::MENU_SECTOR]['content']['domain'], $menu['management']['content'])) {
+    if (!is_array($menu) || !isset($menu[Menu::MENU_SECTOR])) {
         return $menu;
     }
 
-    // Clé de l'entrée native : 'domain' ; à défaut, celle dont la page est la liste des domaines
-    $key = isset($menu['management']['content']['domain']) ? 'domain' : null;
-    if ($key === null) {
-        $url = \Domain::getSearchURL(false);
-        foreach ($menu['management']['content'] as $k => $entry) {
-            if (is_array($entry) && ($entry['page'] ?? null) === $url) {
-                $key = $k;
-                break;
+    // 1) Déplacer l'entrée native « Domaines » de « Gestion » vers « Gestion DNS »
+    if (isset($menu[Menu::MENU_SECTOR]['content']['domain'], $menu['management']['content'])) {
+        // Clé de l'entrée native : 'domain' ; à défaut, celle dont la page est la liste des domaines
+        $key = isset($menu['management']['content']['domain']) ? 'domain' : null;
+        if ($key === null) {
+            $url = \Domain::getSearchURL(false);
+            foreach ($menu['management']['content'] as $k => $entry) {
+                if (is_array($entry) && ($entry['page'] ?? null) === $url) {
+                    $key = $k;
+                    break;
+                }
             }
         }
-    }
-    if ($key === null) {
-        return $menu;
+        if ($key !== null) {
+            $native = $menu['management']['content'][$key];
+            unset($menu['management']['content'][$key]);
+            // L'entrée native (complète) remplace notre simple raccourci
+            $menu[Menu::MENU_SECTOR]['content']['domain'] = $native;
+        }
     }
 
-    $native = $menu['management']['content'][$key];
-    unset($menu['management']['content'][$key]);
-    // L'entrée native (complète) remplace notre simple raccourci
-    $menu[Menu::MENU_SECTOR]['content']['domain'] = $native;
+    // 2) Placer « Gestion DNS » juste après « Gestion » (au même niveau, en dessous)
+    if (isset($menu['management'])) {
+        $ours = $menu[Menu::MENU_SECTOR];
+        unset($menu[Menu::MENU_SECTOR]);
+        $reordered = [];
+        foreach ($menu as $sector => $content) {
+            $reordered[$sector] = $content;
+            if ($sector === 'management') {
+                $reordered[Menu::MENU_SECTOR] = $ours;
+            }
+        }
+        $menu = $reordered;
+    }
 
     return $menu;
-}
-
-/**
- * Hook de recherche GLPI (Search::addDefaultWhere) : la liste des hébergeurs ne contient que
- * les comptes de type DNS (account_type = 1). Prévu pour la future fusion des comptes de
- * plusieurs plugins (DNS, mail, sauvegarde...) dans une table unique.
- */
-function plugin_dnsmanager_addDefaultWhere($itemtype)
-{
-    if ($itemtype === Account::class) {
-        return '`' . Account::getTable() . '`.`account_type` = ' . (int)Account::TYPE_DNS;
-    }
-    return '';
 }
 
 function plugin_dnsmanager_MassiveActions(string $type): array
