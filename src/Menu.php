@@ -13,7 +13,7 @@ use Session;
  *
  * Entrées :
  *  - Hébergeurs : la gestion des comptes DNS Hébergeurs du plugin ;
- *  - Domaines   : l'entrée native de GLPI, déplacée ici depuis le menu Gestion ;
+ *  - Domaines   : l'entrée native de GLPI, copiée ici (elle reste aussi dans le menu Gestion) ;
  */
 class Menu extends CommonGLPI
 {

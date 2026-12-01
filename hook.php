@@ -311,13 +311,14 @@ function plugin_dnsmanager_migrate(): void
  */
 /**
  * Hook redefine_menus : met le menu « Gestion DNS » juste APRÈS « Gestion » dans la barre latérale (GLPI
- * ajoute les menus de plugin à la fin de la liste), et déplace dans « Gestion DNS » l'entrée native
+ * ajoute les menus de plugin à la fin de la liste), et COPIE dans « Gestion DNS » l'entrée native
  * « Domaines » de « Gestion ».
  *
- * L'entrée « Domaines » est DÉPLACÉE avec tout son contenu (liens, sous-pages : enregistrements, types…),
- * pas simplement masquée, pour que ces sous-pages restent accessibles. Elle n'est déplacée que pour les
- * utilisateurs qui voient notre entrée « Domaines » (droit GLPI sur les domaines) : les autres ne sont pas
- * concernés.
+ * L'entrée « Domaines » est COPIÉE avec tout son contenu (liens, sous-pages : enregistrements, types…) :
+ * elle reste aussi à sa place habituelle dans « Gestion ». Les pages natives de domaine s'y rattachent donc
+ * normalement (menu ouvert et surligné), alors que la déplacer laissait le menu sans entrée à surligner.
+ * La copie n'est faite que pour les utilisateurs qui voient notre entrée « Domaines » (droit GLPI sur les
+ * domaines).
  */
 function plugin_dnsmanager_redefine_menus($menu)
 {
@@ -325,7 +326,7 @@ function plugin_dnsmanager_redefine_menus($menu)
         return $menu;
     }
 
-    // 1) Déplacer l'entrée native « Domaines » de « Gestion » vers « Gestion DNS »
+    // 1) Copier l'entrée native « Domaines » de « Gestion » dans « Gestion DNS »
     if (isset($menu[Menu::MENU_SECTOR]['content']['domain'], $menu['management']['content'])) {
         // Clé de l'entrée native : 'domain' ; à défaut, celle dont la page est la liste des domaines
         $key = isset($menu['management']['content']['domain']) ? 'domain' : null;
@@ -339,10 +340,8 @@ function plugin_dnsmanager_redefine_menus($menu)
             }
         }
         if ($key !== null) {
-            $native = $menu['management']['content'][$key];
-            unset($menu['management']['content'][$key]);
-            // L'entrée native (complète) remplace notre simple raccourci
-            $menu[Menu::MENU_SECTOR]['content']['domain'] = $native;
+            // L'entrée native (complète) remplace notre simple raccourci ; l'original reste dans « Gestion »
+            $menu[Menu::MENU_SECTOR]['content']['domain'] = $menu['management']['content'][$key];
         }
     }
 
