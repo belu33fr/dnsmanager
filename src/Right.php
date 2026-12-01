@@ -121,17 +121,30 @@ class Right extends Profile
      */
     public static function getDomainRights(): array
     {
-        try {
-            $out = [];
-            foreach (Profile::getAllRights() as $right) {
-                if (in_array($right['itemtype'] ?? '', ['Domain', 'DomainRecord'], true)) {
-                    $out[] = $right;
+        // Définis directement à partir des classes de GLPI (nom du droit = $rightname de la classe) et non en
+        // filtrant la liste interne Profile::getAllRights(), dont la structure peut changer selon la version.
+        $out  = [];
+        $seen = [];
+        foreach ([\Domain::class, \DomainRecord::class] as $class) {
+            try {
+                if (!class_exists($class)) {
+                    continue;
                 }
+                $field = (string)$class::$rightname;
+                if ($field === '' || isset($seen[$field])) {
+                    continue;   // Domain et DomainRecord peuvent partager le même droit : une seule ligne
+                }
+                $seen[$field] = true;
+                $out[] = [
+                    'itemtype' => $class,
+                    'label'    => $class::getTypeName(Session::getPluralNumber()),
+                    'field'    => $field,
+                ];
+            } catch (\Throwable $e) {
+                // une classe indisponible n'empêche pas d'afficher l'autre
             }
-            return $out;
-        } catch (\Throwable $e) {
-            return [];   // l'onglet des droits du plugin ne doit jamais être cassé par ce rappel
         }
+        return $out;
     }
 
     public static function addDefaultProfileRights(): void
