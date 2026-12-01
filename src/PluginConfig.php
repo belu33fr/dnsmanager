@@ -52,7 +52,7 @@ class PluginConfig extends CommonDBTM
             $input['domain_log_depth'] = max(1, min(1000, (int)$input['domain_log_depth']));
         }
 
-        $allowed = ['entity_labels', 'entity_children_labels', 'contact_account_type', 'domain_lock_timeout', 'windowsdns_internal_tlds', 'windowsdns_domain_type', 'windowsdns_domain_type_id', 'internet_domain_type_id', 'domain_log_depth'];
+        $allowed = ['entity_labels', 'entity_children_labels', 'contact_account_type', 'domain_lock_timeout', 'windowsdns_internal_tlds', 'windowsdns_domain_type', 'windowsdns_domain_type_id', 'internet_domain_type_id', 'domain_log_depth', 'windowsdns_import_dynamic'];
         foreach ($allowed as $key) {
             if (!isset($input[$key])) continue;
             $existing = $DB->request([
@@ -123,6 +123,12 @@ class PluginConfig extends CommonDBTM
      * bidirectionnelle des enregistrements DNS. Configurable car peut
      * varier selon l'environnement et le provider (lenteur API, charge serveur).
      */
+    /** Importer aussi les enregistrements DYNAMIQUES (A, AAAA, PTR) d'un serveur DNS Windows : oui par défaut */
+    public static function getWindowsImportDynamic(): bool
+    {
+        return (int)self::getConfig('windowsdns_import_dynamic', 1) === 1;
+    }
+
     /** Nombre de passages de synchronisation conservés par domaine (journal par domaine) */
     public static function getDomainLogDepth(): int
     {
@@ -249,6 +255,25 @@ class PluginConfig extends CommonDBTM
             echo "<input type='number' min='1' max='1000' name='domain_log_depth' class='form-control' style='max-width:150px' value='" . (int)$logDepth . "'>";
         } else {
             echo "<span class='form-control-plaintext'>" . (int)$logDepth . "</span>";
+        }
+        echo "</div></div>";
+
+        // Serveur DNS Windows : enregistrements dynamiques
+        $importDyn = self::getWindowsImportDynamic();
+        $helpDyn = __('Équipements et serveurs qui s\'inscrivent eux-mêmes dans le DNS (adresses obtenues par DHCP ou mises à jour dynamiques). Oui : ils sont importés comme les enregistrements statiques ; dans la zone d\'un domaine Active Directory, cela peut représenter beaucoup d\'enregistrements. Non : seuls les enregistrements statiques sont importés.', 'dnsmanager');
+        echo "<div class='mb-3 row'>";
+        echo "<label class='col-xxl-4 col-form-label'>";
+        echo __('Importer les enregistrements dynamiques (serveur DNS Windows)', 'dnsmanager');
+        echo " <i class='ti ti-info-circle text-muted' data-bs-toggle='tooltip' title='" . htmlspecialchars($helpDyn) . "'></i>";
+        echo "</label>";
+        echo "<div class='col-xxl-8'>";
+        if ($canedit) {
+            echo "<select name='windowsdns_import_dynamic' class='form-select' style='max-width:150px'>";
+            echo "<option value='1'" . ($importDyn ? " selected" : "") . ">" . __('Yes') . "</option>";
+            echo "<option value='0'" . (!$importDyn ? " selected" : "") . ">" . __('No') . "</option>";
+            echo "</select>";
+        } else {
+            echo "<span class='form-control-plaintext'>" . ($importDyn ? __('Yes') : __('No')) . "</span>";
         }
         echo "</div></div>";
 

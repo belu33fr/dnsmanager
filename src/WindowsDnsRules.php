@@ -94,13 +94,13 @@ final class WindowsDnsRules
      * Un enregistrement décodé doit-il remonter dans GLPI ?
      *  - entrées "glue" (hors zone) : non ;
      *  - SOA : non, sauf demande explicite ;
-     *  - enregistrements DYNAMIQUES de type A, AAAA, PTR (postes qui s'inscrivent seuls) : non ;
-     *    les autres types (NS, CNAME, MX, TXT, SRV), même avec un horodatage, sont conservés
-     *    (ex. délégation de sous-domaine).
+     *  - enregistrements DYNAMIQUES de type A, AAAA, PTR (équipements qui s'inscrivent seuls) : non par
+     *    défaut, oui si $importDynamic (réglage du plugin) ; les autres types (NS, CNAME, MX, TXT, SRV),
+     *    même avec un horodatage, sont toujours conservés (ex. délégation de sous-domaine).
      *
      * @param array{type:string, static:bool, rank:int} $decoded
      */
-    public static function acceptRecord(array $decoded, string $node, bool $importSoa = false): bool
+    public static function acceptRecord(array $decoded, string $node, bool $importSoa = false, bool $importDynamic = false): bool
     {
         if (WindowsDnsDecoder::isGlue($node, (int)$decoded['rank'])) {
             return false;
@@ -108,7 +108,7 @@ final class WindowsDnsRules
         if ($decoded['type'] === 'SOA' && !$importSoa) {
             return false;
         }
-        if (!$decoded['static'] && in_array($decoded['type'], ['A', 'AAAA', 'PTR'], true)) {
+        if (!$importDynamic && !$decoded['static'] && in_array($decoded['type'], ['A', 'AAAA', 'PTR'], true)) {
             return false;
         }
         return true;

@@ -34,7 +34,8 @@ class DomainTab extends CommonGLPI
             'WHERE' => ['domains_id' => (int)$item->getID()],
         ])->current()['cpt'] ?? 0);
 
-        return self::createTabEntry(__('Journal synchro', 'dnsmanager'), $count);
+        // Mappemonde du menu « Gestion DNS » : distingue l'onglet du plugin parmi ceux de GLPI
+        return self::createTabEntry(__('Journal synchro', 'dnsmanager'), $count, null, Account::getIcon());
     }
 
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0): bool

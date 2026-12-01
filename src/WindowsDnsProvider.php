@@ -276,6 +276,7 @@ class WindowsDnsProvider implements ProviderInterface
         $link   = $this->connect();
         $this->discover();
         $skipAd = true;   // enregistrements techniques de l'AD : exclus (uniquement dans la zone du domaine AD)
+        $importDynamic = PluginConfig::getWindowsImportDynamic();
 
         $records = [];
         $cookie  = '';
@@ -297,7 +298,7 @@ class WindowsDnsProvider implements ProviderInterface
 
                 for ($i = 0; $i < (int)$raws['count']; $i++) {
                     $dec = WindowsDnsDecoder::decode($raws[$i]);
-                    if ($dec === null || !WindowsDnsRules::acceptRecord($dec, $node)) {
+                    if ($dec === null || !WindowsDnsRules::acceptRecord($dec, $node, false, $importDynamic)) {
                         continue;
                     }
                     if ($skipAd && WindowsDnsRules::isAdTechnicalNode($node, $zone['name'], $this->adDomain)) {

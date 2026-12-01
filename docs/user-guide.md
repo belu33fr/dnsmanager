@@ -155,7 +155,7 @@ zones techniques (`_msdcs…`, `RootDNSServers`, `TrustAnchors`) et zones sans e
 Seules les zones intégrées à l'AD sont visibles par LDAP.
 
 **Enregistrements importés** : A, AAAA, CNAME, MX, TXT, SRV, NS, PTR. Ne remontent pas : le SOA, les
-entrées « glue », les enregistrements **dynamiques** de type A/AAAA/PTR (postes qui s'inscrivent seuls), et, dans
+entrées « glue », les enregistrements **dynamiques** de type A/AAAA/PTR **si l'option correspondante est désactivée** (voir ci-dessous), et, dans
 la zone du domaine AD lui-même, les enregistrements techniques (`_msdcs`, `_sites`, `_tcp`, `_udp`).
 
 **Type de domaine** : les domaines GLPI créés ont le type **DNS AD** (nom modifiable dans la configuration du
@@ -211,3 +211,56 @@ modifie que les champs de cet onglet. Si vous changez le type de provider, revoy
 **Droits sur les domaines** : l'onglet **DNS Gestion** d'un profil rappelle aussi les droits GLPI sur les domaines (ceux de
 l'onglet « Gestion » du profil) pour tout régler au même endroit. Ce sont les mêmes droits : les modifier ici ou là
 revient au même.
+
+**Enregistrements dynamiques** : les équipements et serveurs qui obtiennent leur adresse par DHCP (ou en statique) et
+s'inscrivent eux-mêmes dans le DNS sont des enregistrements « dynamiques ». Le réglage **Importer les enregistrements
+dynamiques (serveur DNS Windows)** de la configuration du plugin décide s'ils sont importés (**Oui**, par défaut) ou
+ignorés (**Non**, seuls les enregistrements statiques sont importés). Dans la zone d'un domaine Active Directory, ils
+peuvent être nombreux. Les enregistrements techniques de l'AD (`_msdcs`, `_sites`, `_tcp`, `_udp`) restent exclus.
+
+## Certificat LDAPS du serveur DNS Windows (installation de l'autorité de certification)
+
+Par défaut, le serveur GLPI ne fait pas confiance à l'autorité de certification interne qui a signé le certificat du
+contrôleur de domaine : la connexion LDAPS échoue (« Can't contact LDAP server »). Pour la corriger durablement :
+
+**1. Exporter le certificat de l'autorité (sur Windows).** Console *Certificats* (mmc, certificats de l'ordinateur) →
+*Autorités de certification racines de confiance* → *Certificats* → l'autorité (par exemple `BLCONSEILS-CA-SHA256`) →
+clic droit → *Toutes les tâches* → *Exporter…* → format **X.509 encodé en base 64 (.CER)**. Enregistrez le fichier
+(par exemple `blconseils-ca.cer`).
+
+**2. Copier le fichier sur le serveur GLPI** (FileZilla, dans `/tmp`).
+
+**3. L'installer sur le serveur GLPI** (terminal, trois commandes) :
+
+```
+sudo cp /tmp/blconseils-ca.cer /usr/local/share/ca-certificates/blconseils-ca.crt
+sudo update-ca-certificates
+sudo systemctl reload apache2
+```
+
+`update-ca-certificates` doit répondre « 1 added ». Si le fichier n'est pas en base 64 (illisible dans un éditeur de
+texte), convertissez-le d'abord : `sudo openssl x509 -inform der -in /tmp/blconseils-ca.cer -out /tmp/blconseils-ca.crt`
+puis copiez le `.crt` à l'étape ci-dessus.
+
+**4. Vérifier** (remplacer le nom par celui du contrôleur de domaine) :
+
+```
+echo | openssl s_client -connect spirou.blconseils.local:636 2>&1 | grep "Verify return"
+```
+
+Le résultat attendu est `Verify return code: 0 (ok)`. Si l'autorité est **intermédiaire**, installez aussi son
+autorité racine de la même façon.
+
+**5. Dans GLPI**, fiche de l'hébergeur → onglet **Authentification** : mettez « Vérifier le certificat » à `oui`,
+enregistrez, puis **Tester la connexion**.
+
+## Compte de service en lecture seule (serveur DNS Windows)
+
+Ne gardez pas un compte de test en production. Sur un contrôleur de domaine :
+
+1. Créez un utilisateur dédié (par exemple `svc-glpi-dns`), **sans aucun groupe d'administration**, avec un mot de passe
+   long qui n'expire pas.
+2. Déléguez-lui la lecture des conteneurs DNS (les trois commandes `dsacls` de la section « Droits du compte de lecture »).
+3. Dans la fiche de l'hébergeur, onglet **Authentification** : renseignez `svc-glpi-dns@votre-domaine.local` et son mot de
+   passe, enregistrez, puis **Tester la connexion** (le test affiche « Connecté en tant que : … »).
+

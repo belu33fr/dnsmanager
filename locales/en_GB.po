@@ -685,3 +685,9 @@ msgstr "DNS Management"
 
 msgid "Domaines (droits GLPI)"
 msgstr "Domains (GLPI rights)"
+
+msgid "Importer les enregistrements dynamiques (serveur DNS Windows)"
+msgstr "Import dynamic records (Windows DNS server)"
+
+msgid "Équipements et serveurs qui s'inscrivent eux-mêmes dans le DNS (adresses obtenues par DHCP ou mises à jour dynamiques). Oui : ils sont importés comme les enregistrements statiques ; dans la zone d'un domaine Active Directory, cela peut représenter beaucoup d'enregistrements. Non : seuls les enregistrements statiques sont importés."
+msgstr "Devices and servers that register themselves in the DNS (addresses obtained by DHCP or dynamic updates). Yes: they are imported like static records; in the zone of an Active Directory domain this can mean many records. No: only static records are imported."
