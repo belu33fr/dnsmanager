@@ -21,7 +21,7 @@ class Right extends Profile
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
         if ($item->getType() === 'Profile' && $item->getField('interface') === 'central') {
-            return self::createTabEntry('DNS Sync');
+            return self::createTabEntry(__('DNS Gestion', 'dnsmanager'));
         }
         return '';
     }
@@ -58,6 +58,18 @@ class Right extends Profile
             'default_class' => 'tab_bg_2',
             'title'         => __('DNS Hébergeurs', 'dnsmanager'),
         ]);
+
+        // Droits GLPI sur les domaines, rappelés ici pour tout régler au même endroit. Ils restent
+        // ceux de GLPI (mêmes droits, mêmes valeurs, aussi visibles dans l'onglet « Gestion » du
+        // profil) : modifier l'un ou l'autre revient au même.
+        $domainRights = self::getDomainRights();
+        if ($domainRights !== []) {
+            $profile->displayRightsChoiceMatrix($domainRights, [
+                'canedit'       => $canedit,
+                'default_class' => 'tab_bg_2',
+                'title'         => __('Domaines (droits GLPI)', 'dnsmanager'),
+            ]);
+        }
         $rights_matrix = ob_get_clean();
 
         \Glpi\Application\View\TemplateRenderer::getInstance()->display(
@@ -100,6 +112,26 @@ class Right extends Profile
                 'rights'   => [UPDATE => __('Autoriser')],
             ],
         ];
+    }
+
+    /**
+     * Droits natifs de GLPI sur les domaines (affichage seulement). Volontairement SÉPARÉS de
+     * getAllRights() : celle-ci sert aussi à créer et à SUPPRIMER les droits du plugin (désinstallation),
+     * ce qui ne doit jamais toucher aux droits de GLPI.
+     */
+    public static function getDomainRights(): array
+    {
+        try {
+            $out = [];
+            foreach (Profile::getAllRights() as $right) {
+                if (in_array($right['itemtype'] ?? '', ['Domain', 'DomainRecord'], true)) {
+                    $out[] = $right;
+                }
+            }
+            return $out;
+        } catch (\Throwable $e) {
+            return [];   // l'onglet des droits du plugin ne doit jamais être cassé par ce rappel
+        }
     }
 
     public static function addDefaultProfileRights(): void

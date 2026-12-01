@@ -678,3 +678,9 @@ msgstr ""
 
 msgid "Hébergeur créé : %s"
 msgstr ""
+
+msgid "DNS Gestion"
+msgstr ""
+
+msgid "Domaines (droits GLPI)"
+msgstr ""

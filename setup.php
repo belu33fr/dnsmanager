@@ -4,7 +4,7 @@
  * DNSManage - Plugin GLPI 11 de gestion DNS multi-provider
  */
 
-define('PLUGIN_DNSMANAGER_VERSION', '3.16.3');
+define('PLUGIN_DNSMANAGER_VERSION', '3.16.4');
 define('PLUGIN_DNSMANAGER_MIN_GLPI', '11.0.0');
 define('PLUGIN_DNSMANAGER_MAX_GLPI', '12.0.0');
 
@@ -62,7 +62,7 @@ function plugin_init_dnsmanager(): void
     // Onglet « Journal de synchro DNS » sur les domaines gérés par le plugin
     Plugin::registerClass(DomainTab::class, ['addtabon' => ['Domain']]);
 
-    // Onglet "DNS Sync" dans les profils
+    // Onglet "DNS Gestion" dans les profils
     Plugin::registerClass(Right::class, ['addtabon' => 'Profile']);
 
     $PLUGIN_HOOKS[Hooks::POST_ITEM_FORM]['dnsmanager'] = 'plugin_dnsmanager_post_item_form';

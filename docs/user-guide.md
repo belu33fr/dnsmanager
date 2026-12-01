@@ -34,7 +34,7 @@ Allez dans **Configuration → Plugins → DNS Hébergeurs → ⚙️**
 
 ### 2. Droits par profil
 
-Allez dans **Administration → Profils → [votre profil] → onglet DNS Sync**
+Allez dans **Administration → Profils → [votre profil] → onglet DNS Gestion**
 
 | Droit | Description |
 |-------|-------------|
@@ -207,3 +207,7 @@ La fiche suit la logique habituelle de GLPI, avec des onglets natifs dans la col
 **À la création**, seule la fiche de base est saisie. Les onglets Gestion, Contacts par défaut et Authentification
 apparaissent en rouvrant la fiche une fois enregistrée. Chaque onglet a son propre bouton **Enregistrer**, qui ne
 modifie que les champs de cet onglet. Si vous changez le type de provider, revoyez l'onglet Authentification.
+
+**Droits sur les domaines** : l'onglet **DNS Gestion** d'un profil rappelle aussi les droits GLPI sur les domaines (ceux de
+l'onglet « Gestion » du profil) pour tout régler au même endroit. Ce sont les mêmes droits : les modifier ici ou là
+revient au même.

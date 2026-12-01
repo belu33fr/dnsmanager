@@ -14,7 +14,7 @@ class DomainTab extends CommonGLPI
 {
     public static function getTypeName($nb = 0): string
     {
-        return __('DNS Sync', 'dnsmanager');
+        return __('DNS Gestion', 'dnsmanager');
     }
 
     /**
