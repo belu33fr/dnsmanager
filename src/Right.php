@@ -18,10 +18,17 @@ class Right extends Profile
         return 'DNS Hébergeurs';
     }
 
+    /** Icône de l'onglet des profils : la mappemonde du menu « Gestion DNS » (et non celle de Profile) */
+    public static function getIcon(): string
+    {
+        return Account::getIcon();
+    }
+
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
         if ($item->getType() === 'Profile' && $item->getField('interface') === 'central') {
-            return self::createTabEntry(__('DNS Gestion', 'dnsmanager'));
+            // Même icône (mappemonde) que le menu « Gestion DNS »
+            return self::createTabEntry(__('DNS Gestion', 'dnsmanager'), 0, null, Account::getIcon());
         }
         return '';
     }
