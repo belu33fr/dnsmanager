@@ -552,6 +552,11 @@ class DomainImporter
                         'plugin_accounts_accounttypes_id'   => $this->getDefaultAccountTypeId(),
                         'groups_id'                         => (int)($this->account['contact_groups_id'] ?? 0),
                     ];
+                    // Empreinte (clé de chiffrement) par défaut choisie dans la fiche de l'hébergeur
+                    $hashId = (int)($this->account['contact_hashes_id'] ?? 0);
+                    if ($hashId > 0 && $DB->fieldExists('glpi_plugin_accounts_accounts', 'plugin_accounts_hashes_id')) {
+                        $addData['plugin_accounts_hashes_id'] = $hashId;
+                    }
                     if ($login !== '') {
                         $addData['login'] = $login;
                     }

@@ -289,6 +289,7 @@ function plugin_dnsmanager_migrate(): void
         'groups_id'                                       => "ALTER TABLE `$accountTable` ADD COLUMN `groups_id` INT(10) UNSIGNED NOT NULL DEFAULT 0",
         'groups_id_tech'                                  => "ALTER TABLE `$accountTable` ADD COLUMN `groups_id_tech` INT(10) UNSIGNED NOT NULL DEFAULT 0",
         'contact_groups_id'                               => "ALTER TABLE `$accountTable` ADD COLUMN `contact_groups_id` INT(10) UNSIGNED NOT NULL DEFAULT 0",
+        'contact_hashes_id'                               => "ALTER TABLE `$accountTable` ADD COLUMN `contact_hashes_id` INT(10) UNSIGNED NOT NULL DEFAULT 0",
         'allow_bidirectional_sync'                        => "ALTER TABLE `$accountTable` ADD COLUMN `allow_bidirectional_sync` TINYINT(1) NOT NULL DEFAULT 0",
         'provider_key_name'                               => "ALTER TABLE `$accountTable` ADD COLUMN `provider_key_name` VARCHAR(255) NOT NULL DEFAULT ''",
         'account_type'                                    => "ALTER TABLE `$accountTable` ADD COLUMN `account_type` INT UNSIGNED NOT NULL DEFAULT 1, ADD KEY `account_type` (`account_type`)",

@@ -264,3 +264,10 @@ Ne gardez pas un compte de test en production. Sur un contrôleur de domaine :
 3. Dans la fiche de l'hébergeur, onglet **Authentification** : renseignez `svc-glpi-dns@votre-domaine.local` et son mot de
    passe, enregistrez, puis **Tester la connexion** (le test affiche « Connecté en tant que : … »).
 
+## Empreinte des comptes de contact créés automatiquement
+
+Quand l'import ou la synchro crée un compte de contact dans le plugin **Comptes** à partir du registrar, la fiche créée
+doit avoir une **empreinte** (la clé de chiffrement du plugin Comptes). Elle se choisit **par hébergeur**, dans l'onglet
+**Contacts par défaut** (« Empreinte (comptes contacts créés) »), dans la liste des empreintes du plugin Comptes ; elle
+est appliquée à chaque compte de contact créé ensuite. Les comptes créés **avant** ce réglage ne sont pas modifiés.
+

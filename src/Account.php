@@ -146,6 +146,8 @@ class Account extends CommonDBTM
             'webdir'                 => Plugin::getWebDir('dnsmanager'),
             'can_sync'               => Right::canSync(),
             'accounts_class'         => $accountsClass,
+            // Empreintes (clés de chiffrement) du plugin Comptes : liste proposée dans « Contacts par défaut »
+            'hashes_class'           => class_exists('\\GlpiPlugin\\Accounts\\Hash') ? '\\GlpiPlugin\\Accounts\\Hash' : null,
             'accounts_type_condition' => $accountsTypeCondition,
             'stats'                  => $stats,
         ];

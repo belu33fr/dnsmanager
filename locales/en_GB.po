@@ -691,3 +691,9 @@ msgstr "Import dynamic records (Windows DNS server)"
 
 msgid "Équipements et serveurs qui s'inscrivent eux-mêmes dans le DNS (adresses obtenues par DHCP ou mises à jour dynamiques). Oui : ils sont importés comme les enregistrements statiques ; dans la zone d'un domaine Active Directory, cela peut représenter beaucoup d'enregistrements. Non : seuls les enregistrements statiques sont importés."
 msgstr "Devices and servers that register themselves in the DNS (addresses obtained by DHCP or dynamic updates). Yes: they are imported like static records; in the zone of an Active Directory domain this can mean many records. No: only static records are imported."
+
+msgid "Empreinte (clé de chiffrement) du plugin Comptes affectée aux nouveaux comptes contact créés automatiquement depuis le registrar. Choisie dans la liste des empreintes du plugin Comptes."
+msgstr "Fingerprint (encryption key) of the Accounts plugin given to the new contact accounts created automatically from the registrar. Chosen from the list of fingerprints of the Accounts plugin."
+
+msgid "Empreinte (comptes contacts créés)"
+msgstr "Fingerprint (contact accounts created)"

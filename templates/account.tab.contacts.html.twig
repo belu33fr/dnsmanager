@@ -48,6 +48,19 @@
                 }
             ) }}
 
+            {% if hashes_class %}
+            {{ fields.dropdownField(
+                hashes_class,
+                'contact_hashes_id',
+                item.fields['contact_hashes_id'] ?? 0,
+                __('Empreinte (comptes contacts créés)', 'dnsmanager'),
+                {
+                    'display_emptychoice': true,
+                    'helper': __('Empreinte (clé de chiffrement) du plugin Comptes affectée aux nouveaux comptes contact créés automatiquement depuis le registrar. Choisie dans la liste des empreintes du plugin Comptes.', 'dnsmanager')
+                }
+            ) }}
+            {% endif %}
+
             {{ fields.dropdownField(
                 'User',
                 'users_id_proprietairefield',
