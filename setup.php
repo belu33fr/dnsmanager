@@ -101,7 +101,8 @@ function plugin_init_dnsmanager(): void
 function plugin_version_dnsmanager(): array
 {
     return [
-        'name'         => 'DNS Hébergeurs',
+        // Titre de la tuile dans Configuration > Plugins
+        'name'         => 'Hébergeurs DNS',
         'version'      => PLUGIN_DNSMANAGER_VERSION,
         'author'       => 'L. Berthaud, Claude (Anthropic)',
         'license'      => 'GPL v2+',
