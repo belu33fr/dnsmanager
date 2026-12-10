@@ -48,11 +48,14 @@ class PluginConfig extends CommonDBTM
             unset($input['internet_domain_type_id'], $input['windowsdns_domain_type_id']);
         }
 
+        if (isset($input['synclog_retention_days'])) {
+            $input['synclog_retention_days'] = max(1, min(3650, (int)$input['synclog_retention_days']));
+        }
         if (isset($input['domain_log_depth'])) {
             $input['domain_log_depth'] = max(1, min(1000, (int)$input['domain_log_depth']));
         }
 
-        $allowed = ['entity_labels', 'entity_children_labels', 'contact_account_type', 'domain_lock_timeout', 'windowsdns_internal_tlds', 'windowsdns_domain_type', 'windowsdns_domain_type_id', 'internet_domain_type_id', 'domain_log_depth', 'windowsdns_import_dynamic'];
+        $allowed = ['entity_labels', 'entity_children_labels', 'contact_account_type', 'domain_lock_timeout', 'windowsdns_internal_tlds', 'windowsdns_domain_type', 'windowsdns_domain_type_id', 'internet_domain_type_id', 'domain_log_depth', 'windowsdns_import_dynamic', 'synclog_retention_days'];
         foreach ($allowed as $key) {
             if (!isset($input[$key])) continue;
             $existing = $DB->request([
@@ -123,6 +126,12 @@ class PluginConfig extends CommonDBTM
      * bidirectionnelle des enregistrements DNS. Configurable car peut
      * varier selon l'environnement et le provider (lenteur API, charge serveur).
      */
+    /** Durée de conservation (en jours) du journal par compte, c'est-à-dire des passages de la tâche automatique */
+    public static function getSynclogRetentionDays(): int
+    {
+        return max(1, min(3650, (int)self::getConfig('synclog_retention_days', 90)));
+    }
+
     /** Importer aussi les enregistrements DYNAMIQUES (A, AAAA, PTR) d'un serveur DNS Windows : oui par défaut */
     public static function getWindowsImportDynamic(): bool
     {
@@ -241,6 +250,22 @@ class PluginConfig extends CommonDBTM
             __('Par défaut (« DNS AD »)', 'dnsmanager'),
             $canedit
         );
+
+        // Journal par compte : durée de conservation
+        $retention = self::getSynclogRetentionDays();
+        $helpRet = __('Nombre de jours pendant lesquels les passages de la tâche automatique sont conservés dans le journal de chaque hébergeur (de 1 à 3650, 90 par défaut). Les lignes plus anciennes sont supprimées par la tâche automatique. La ligne la plus récente de chaque hébergeur est toujours conservée.', 'dnsmanager');
+        echo "<div class='mb-3 row'>";
+        echo "<label class='col-xxl-4 col-form-label'>";
+        echo __('Conservation du journal par hébergeur (jours)', 'dnsmanager');
+        echo " <i class='ti ti-info-circle text-muted' data-bs-toggle='tooltip' title='" . htmlspecialchars($helpRet) . "'></i>";
+        echo "</label>";
+        echo "<div class='col-xxl-8'>";
+        if ($canedit) {
+            echo "<input type='number' min='1' max='3650' name='synclog_retention_days' class='form-control' style='max-width:150px' value='" . (int)$retention . "'>";
+        } else {
+            echo "<span class='form-control-plaintext'>" . (int)$retention . "</span>";
+        }
+        echo "</div></div>";
 
         // Journal par domaine : nombre de passages conservés
         $logDepth = self::getDomainLogDepth();

@@ -696,3 +696,9 @@ msgstr ""
 
 msgid "Empreinte (comptes contacts créés)"
 msgstr ""
+
+msgid "Conservation du journal par hébergeur (jours)"
+msgstr ""
+
+msgid "Nombre de jours pendant lesquels les passages de la tâche automatique sont conservés dans le journal de chaque hébergeur (de 1 à 3650, 90 par défaut). Les lignes plus anciennes sont supprimées par la tâche automatique. La ligne la plus récente de chaque hébergeur est toujours conservée."
+msgstr ""

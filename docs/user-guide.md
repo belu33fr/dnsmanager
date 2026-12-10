@@ -186,6 +186,9 @@ DnsAdmins** : il donne bien plus que la lecture et constitue un chemin connu d'�
   passages sur ce domaine (date, origine, état, enregistrements créés / modifiés, erreurs). Le bouton
   « Synchroniser ce domaine » reste dans l'onglet principal du domaine. Le journal du compte (tâche automatique, synchro
   rapide) ne contient pas les synchronisations d'un seul domaine : celles-ci sont tracées dans le journal du domaine.
+- **Conservation du journal par hébergeur** : la tâche automatique supprime les lignes du journal d'un hébergeur plus
+  anciennes que le nombre de jours réglé dans la configuration du plugin (90 par défaut, de 1 à 3650). La ligne la plus
+  récente de chaque hébergeur est toujours conservée.
 - **Profondeur** : nombre de passages conservés par domaine, réglable dans la configuration du plugin
   (20 par défaut, de 1 à 1000). Réduire la valeur supprime les plus anciens passages à la prochaine synchronisation ;
   l'augmenter ne reconstitue pas l'historique passé, seulement celui des prochaines synchronisations.
@@ -270,4 +273,17 @@ Quand l'import ou la synchro crée un compte de contact dans le plugin **Comptes
 doit avoir une **empreinte** (la clé de chiffrement du plugin Comptes). Elle se choisit **par hébergeur**, dans l'onglet
 **Contacts par défaut** (« Empreinte (comptes contacts créés) »), dans la liste des empreintes du plugin Comptes ; elle
 est appliquée à chaque compte de contact créé ensuite. Les comptes créés **avant** ce réglage ne sont pas modifiés.
+
+## Dépannage
+
+**Un hébergeur répond « 403 » ou une erreur d'authentification.** La clé d'accès chez le fournisseur est probablement
+périmée, révoquée ou sans les droits nécessaires. Ouvrez la fiche de l'hébergeur, onglet **Authentification**, et utilisez
+**Tester la connexion** : le message indique la cause. Si le compte n'est plus utilisé, passez **Activé** à **Non** sur
+sa fiche : la tâche automatique ne l'interroge plus et ne signale plus d'erreur à chaque passage.
+
+**Un onglet du plugin Champs supplémentaires a disparu après une mise à jour** (par exemple l'onglet « Administratif
+Domaine » d'un domaine, constaté une fois après la mise à jour de GLPI en 11.0.14 et du plugin Champs supplémentaires en
+1.24.8). Ouvrez *Configuration → Champs supplémentaires*, ouvrez le bloc concerné et **enregistrez-le** (même sans
+modification) : l'onglet est rétabli. La cause n'est pas établie ; ce n'est pas lié à DNSManage (le bloc et ses droits
+étaient intacts). Si cela se reproduit, signalez-le à l'éditeur du plugin Champs supplémentaires.
 

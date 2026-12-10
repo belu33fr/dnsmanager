@@ -38,6 +38,16 @@ class Synclog extends CommonDBTM
             session_write_close();
         }
 
+        // Purge du journal par compte (au début : elle a lieu même s'il n'y a aucun compte actif)
+        try {
+            $purged = self::purgeOld();
+            if ($purged > 0) {
+                $task->log(sprintf('Journal : %d ancienne(s) ligne(s) supprimée(s) (conservation : %d jours)', $purged, PluginConfig::getSynclogRetentionDays()));
+            }
+        } catch (\Throwable $e) {
+            $task->log('Purge du journal ignorée : ' . $e->getMessage());
+        }
+
         $accounts = Account::getActiveAccounts();
         if (empty($accounts)) { $task->log('Aucun compte actif.'); return 0; }
 
@@ -65,6 +75,35 @@ class Synclog extends CommonDBTM
         }
         $task->log(sprintf('Hébergeurs traités : %d sur %d actifs (sans erreur : %d, avec erreur : %d)', $ok + $ko, $total, $ok, $ko));
         return $ko > 0 ? -1 : 1;
+    }
+
+    /**
+     * Supprime les lignes du journal par compte plus anciennes que la durée de conservation réglée dans la
+     * configuration du plugin (90 jours par défaut). La ligne la plus récente de CHAQUE compte est toujours
+     * conservée, même plus ancienne : la statistique « Dernier passage » ne disparaît pas si la tâche
+     * s'arrête pendant longtemps.
+     *
+     * @return int nombre de lignes supprimées
+     */
+    public static function purgeOld(): int
+    {
+        global $DB;
+        $limit = date('Y-m-d H:i:s', time() - PluginConfig::getSynclogRetentionDays() * 86400);
+
+        $keep = [];
+        $res  = $DB->doQuery('SELECT MAX(`id`) AS `id` FROM `' . self::getTable() . '` GROUP BY `accounts_id`');
+        if ($res) {
+            while ($row = $res->fetch_assoc()) {
+                $keep[] = (int)$row['id'];
+            }
+        }
+
+        $where = ['started_at' => ['<', $limit]];
+        if ($keep !== []) {
+            $where['NOT'] = ['id' => $keep];
+        }
+        $DB->delete(self::getTable(), $where);
+        return (int)$DB->affectedRows();
     }
 
     /** Onglet « Journal » de la fiche d'un hébergeur (lecture seule) */
