@@ -327,6 +327,14 @@ class Account extends CommonDBTM
                 echo Html::submit(__('Appliquer', 'dnsmanager'), ['name' => 'massiveaction']);
                 return true;
 
+            case 'add_renewal_years':
+                echo '<div class="mb-3"><label class="form-label me-2">' . __('Durée en années', 'dnsmanager') . '</label>';
+                echo Html::input('renewal_years', ['type' => 'number', 'min' => 1, 'max' => Renewal::MAX_YEARS, 'value' => 1, 'style' => 'width:90px']);
+                echo '</div>';
+                echo Html::submit(__('Ajout', 'dnsmanager'), ['name' => 'massiveaction']);
+                echo ' <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">' . __('Annuler', 'dnsmanager') . '</button>';
+                return true;
+
             case 'change_renewal':
                 echo Html::input('renewal_months', ['type' => 'number', 'min' => 1, 'max' => 12, 'value' => 1, 'style' => 'width:80px']);
                 echo Html::submit(__('Appliquer', 'dnsmanager'), ['name' => 'massiveaction']);
@@ -370,6 +378,22 @@ class Account extends CommonDBTM
         // On ne peut pas appeler itemDone() car remainings[$itemtype] est null
         // On accède directement à $ma->results via Reflection sur la propriété results
         $action = $ma->getAction();
+
+        // Date de renouvellement des domaines : cible des DOMAINES (classe de GLPI sans espace de noms), donc
+        // traitement standard (itemDone) ; le contournement ci-dessous ne concerne que les actions sur les comptes.
+        if ($action === 'add_renewal_years') {
+            $years = (int)($ma->POST['renewal_years'] ?? 0);
+            foreach ($ids as $id) {
+                try {
+                    Renewal::addToDomain((int)$id, $years);
+                    $ma->itemDone($item->getType(), $id, MassiveAction::ACTION_OK);
+                } catch (\Throwable $e) {
+                    $ma->itemDone($item->getType(), $id, MassiveAction::ACTION_KO);
+                    $ma->addMessage(sprintf('#%d : %s', (int)$id, $e->getMessage()));
+                }
+            }
+            return;
+        }
 
         $handledActions = ['change_supplier', 'change_whitelist', 'change_renewal', 'sync', 'search_domains'];
         if (!in_array($action, $handledActions, true)) {

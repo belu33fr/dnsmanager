@@ -375,6 +375,11 @@ function plugin_dnsmanager_MassiveActions(string $type): array
         $actions[$class . $sep . 'sync']             = __('Synchroniser maintenant', 'dnsmanager');
         $actions[$class . $sep . 'search_domains']   = __('Rechercher nouveaux domaines', 'dnsmanager');
     }
+    if ($type === 'Domain') {
+        // Liste des domaines : avancer la date de renouvellement d'un nombre d'années
+        $actions[\GlpiPlugin\Dnsmanager\Account::class . \MassiveAction::CLASS_ACTION_SEPARATOR . 'add_renewal_years']
+            = __('Augmenter la fin renouvellement', 'dnsmanager');
+    }
     return $actions;
     // v3.0.1 — ajouter les champs groupes dans les comptes DNS
     if ($DB->tableExists($accountTable)) {

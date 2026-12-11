@@ -705,3 +705,30 @@ msgstr ""
 
 msgid "Valeurs par défaut"
 msgstr ""
+
+msgid "Ajout"
+msgstr ""
+
+msgid "Augmenter la fin renouvellement"
+msgstr ""
+
+msgid "Date de renouvellement : +%d an(s) (%s → %s)"
+msgstr ""
+
+msgid "Domaine introuvable."
+msgstr ""
+
+msgid "Droit insuffisant sur ce domaine."
+msgstr ""
+
+msgid "Durée en années"
+msgstr ""
+
+msgid "Durée invalide : entre 1 et %d années."
+msgstr ""
+
+msgid "La date de renouvellement de ce domaine est vide : renseignez-la d'abord."
+msgstr ""
+
+msgid "Le bloc « Facturation » n'existe pas."
+msgstr ""

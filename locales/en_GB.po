@@ -706,3 +706,30 @@ msgstr "Number of days the automatic task runs are kept in each provider's log (
 
 msgid "Valeurs par défaut"
 msgstr "Default values"
+
+msgid "Ajout"
+msgstr "Add"
+
+msgid "Augmenter la fin renouvellement"
+msgstr "Extend renewal date"
+
+msgid "Date de renouvellement : +%d an(s) (%s → %s)"
+msgstr "Renewal date: +%d year(s) (%s → %s)"
+
+msgid "Domaine introuvable."
+msgstr "Domain not found."
+
+msgid "Droit insuffisant sur ce domaine."
+msgstr "Insufficient rights on this domain."
+
+msgid "Durée en années"
+msgstr "Duration in years"
+
+msgid "Durée invalide : entre 1 et %d années."
+msgstr "Invalid duration: between 1 and %d years."
+
+msgid "La date de renouvellement de ce domaine est vide : renseignez-la d'abord."
+msgstr "This domain's renewal date is empty: fill it in first."
+
+msgid "Le bloc « Facturation » n'existe pas."
+msgstr "The \"Facturation\" block does not exist."

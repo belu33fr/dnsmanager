@@ -287,3 +287,18 @@ Domaine » d'un domaine, constaté une fois après la mise à jour de GLPI en 11
 modification) : l'onglet est rétabli. La cause n'est pas établie ; ce n'est pas lié à DNSManage (le bloc et ses droits
 étaient intacts). Si cela se reproduit, signalez-le à l'éditeur du plugin Champs supplémentaires.
 
+## Renouvellement des domaines
+
+La **date de renouvellement** d'un domaine (champ « Date de renouvellement » du bloc **Facturation**) est remplie une
+seule fois par la synchro (date d'expiration moins le préavis de facturation de l'hébergeur), puis **n'est plus
+modifiée** par elle. À chaque renouvellement facturé, on l'avance de quelques années :
+
+- **Un domaine** : dans l'onglet **Facturation** de la fiche, à côté de la date, saisissez le nombre d'années dans
+  **Année à ajouter** (1 par défaut) et cliquez sur **Ajout validité**. La date est avancée et enregistrée tout de
+  suite ; l'opération est tracée dans l'historique du domaine.
+- **Plusieurs domaines** : dans la liste des domaines, cochez-les, ouvrez **Actions**, choisissez **Augmenter la fin
+  renouvellement**, saisissez la **durée en années**, puis **Ajout** (ou **Annuler**).
+
+Règles : de 1 à 20 années ; la date doit déjà être renseignée (sinon, le domaine est refusé avec un message) ; il faut
+le droit de modification sur le domaine ; le 29 février devient le 28 février d'une année non bissextile.
+

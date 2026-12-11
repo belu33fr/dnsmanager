@@ -4,7 +4,7 @@
  * DNSManage - Plugin GLPI 11 de gestion DNS multi-provider
  */
 
-define('PLUGIN_DNSMANAGER_VERSION', '3.18.1');
+define('PLUGIN_DNSMANAGER_VERSION', '3.19.0');
 define('PLUGIN_DNSMANAGER_MIN_GLPI', '11.0.0');
 define('PLUGIN_DNSMANAGER_MAX_GLPI', '12.0.0');
 
@@ -57,6 +57,11 @@ function plugin_init_dnsmanager(): void
     // Charger le JS du formulaire uniquement sur account.form.php
     if (strpos($_SERVER['REQUEST_URI'] ?? '', 'dnsmanager/front/account.form.php') !== false) {
         $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['dnsmanager'][] = 'public/account.form.js';
+    }
+
+    // Fiche d'un domaine : « Année à ajouter » / « Ajout validité » dans l'onglet Facturation
+    if (strpos($_SERVER['REQUEST_URI'] ?? '', '/front/domain.form.php') !== false) {
+        $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['dnsmanager'][] = 'public/domain.renewal.js';
     }
 
     // Onglet « Journal de synchro DNS » sur les domaines gérés par le plugin
