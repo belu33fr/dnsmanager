@@ -54,7 +54,7 @@ Allez dans **Outils → DNS Hébergeurs → + Ajouter**
 - **Liste blanche** : domaines à synchroniser (vide = tous)
 - **Préavis de facturation (mois)** : délai avant expiration pour la date de renouvellement
 
-**Contacts par défaut** (copiés lors de l'import d'un domaine) :
+**Valeurs par défaut** de l'hébergeur (copiées lors de l'import d'un domaine) :
 - Administrateur, Technicien, Financier (via plugin Accounts)
 - Propriétaire (utilisateur GLPI)
 - Groupe et Groupe responsable
@@ -201,13 +201,13 @@ La fiche suit la logique habituelle de GLPI, avec des onglets natifs dans la col
   haut de page), puis les **statistiques** et les trois boutons (**Tester la connexion**, **Rechercher nouveaux
   domaines**, **Sync rapide**).
 - **Gestion** : fournisseur GLPI, liste blanche des domaines, préavis de facturation.
-- **Contacts par défaut** : administrateur, technicien, financier, groupe concerné, propriétaire.
+- **Valeurs par défaut** : contacts (administrateur, technicien, financier, propriétaire), groupe concerné et empreinte des comptes de contact créés automatiquement.
 - **Authentification** : nom de la clé chez le provider, endpoint et identifiants (les champs dépendent du type de
   provider enregistré). Le bouton **Tester la connexion** de cet onglet utilise les valeurs saisies, avant
   enregistrement.
 - **Journal** : journal de synchronisation du compte (lecture seule).
 
-**À la création**, seule la fiche de base est saisie. Les onglets Gestion, Contacts par défaut et Authentification
+**À la création**, seule la fiche de base est saisie. Les onglets Gestion, Valeurs par défaut et Authentification
 apparaissent en rouvrant la fiche une fois enregistrée. Chaque onglet a son propre bouton **Enregistrer**, qui ne
 modifie que les champs de cet onglet. Si vous changez le type de provider, revoyez l'onglet Authentification.
 
@@ -271,7 +271,7 @@ Ne gardez pas un compte de test en production. Sur un contrôleur de domaine :
 
 Quand l'import ou la synchro crée un compte de contact dans le plugin **Comptes** à partir du registrar, la fiche créée
 doit avoir une **empreinte** (la clé de chiffrement du plugin Comptes). Elle se choisit **par hébergeur**, dans l'onglet
-**Contacts par défaut** (« Empreinte (comptes contacts créés) »), dans la liste des empreintes du plugin Comptes ; elle
+**Valeurs par défaut** (« Empreinte (comptes contacts créés) »), dans la liste des empreintes du plugin Comptes ; elle
 est appliquée à chaque compte de contact créé ensuite. Les comptes créés **avant** ce réglage ne sont pas modifiés.
 
 ## Dépannage

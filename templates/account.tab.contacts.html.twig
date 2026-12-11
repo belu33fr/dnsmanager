@@ -1,7 +1,7 @@
 {% import "components/form/fields_macros.html.twig" as fields %}
 {% include '@dnsmanager/account.data.html.twig' %}
 
-{# Onglet Contacts par défaut : copiés à l'import des domaines #}
+{# Onglet Valeurs par défaut : contacts, groupe et empreinte copiés à l'import des domaines #}
 <div class="card-body">
     <form method="post" action="{{ item.getFormURL() }}" data-track-changes="true">
         <input type="hidden" name="id" value="{{ item.fields['id'] }}">

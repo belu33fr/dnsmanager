@@ -6,7 +6,7 @@ use CommonGLPI;
 use Glpi\Application\View\TemplateRenderer;
 
 /**
- * Onglets natifs GLPI de la fiche d'un hébergeur : Extension, Contacts par défaut, Authentification.
+ * Onglets natifs GLPI de la fiche d'un hébergeur : Gestion, Valeurs par défaut, Authentification.
  * Chaque onglet est un formulaire à part entière (son propre bouton Enregistrer) : l'enregistrement
  * ne met à jour que les champs de l'onglet (voir front/account.form.php). Ils n'existent que pour un
  * compte déjà créé : à la création, seule la fiche de base est saisie.
@@ -31,7 +31,7 @@ class AccountTabs extends CommonGLPI
         }
         return [
             1 => __('Gestion', 'dnsmanager'),
-            2 => __('Contacts par défaut', 'dnsmanager'),
+            2 => __('Valeurs par défaut', 'dnsmanager'),
             3 => __('Authentification', 'dnsmanager'),
         ];
     }

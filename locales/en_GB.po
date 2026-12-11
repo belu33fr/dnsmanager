@@ -703,3 +703,6 @@ msgstr "Provider log retention (days)"
 
 msgid "Nombre de jours pendant lesquels les passages de la tâche automatique sont conservés dans le journal de chaque hébergeur (de 1 à 3650, 90 par défaut). Les lignes plus anciennes sont supprimées par la tâche automatique. La ligne la plus récente de chaque hébergeur est toujours conservée."
 msgstr "Number of days the automatic task runs are kept in each provider's log (1 to 3650, 90 by default). Older rows are deleted by the automatic task. The most recent row of each provider is always kept."
+
+msgid "Valeurs par défaut"
+msgstr "Default values"
