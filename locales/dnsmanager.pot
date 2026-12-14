@@ -732,3 +732,6 @@ msgstr ""
 
 msgid "Le bloc « Facturation » n'existe pas."
 msgstr ""
+
+msgid "Date de renouvellement avancée, mais la date d'expiration n'a pas pu être modifiée."
+msgstr ""

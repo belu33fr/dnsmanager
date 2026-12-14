@@ -295,7 +295,9 @@ modifiée** par elle. À chaque renouvellement facturé, on l'avance de quelques
 
 - **Un domaine** : dans l'onglet **Facturation** de la fiche, à côté de la date, saisissez le nombre d'années dans
   **Année à ajouter** (1 par défaut) et cliquez sur **Ajout validité**. La date est avancée et enregistrée tout de
-  suite ; l'opération est tracée dans l'historique du domaine.
+  suite ; l'opération est tracée dans l'historique du domaine. **La date d'expiration du domaine est avancée du même
+  nombre d'années** (si elle est renseignée). Pour un domaine synchronisé, l'hébergeur fait foi : la synchro remplace
+  la date d'expiration par la valeur réelle chez lui, identique une fois le renouvellement fait.
 - **Plusieurs domaines** : dans la liste des domaines, cochez-les, ouvrez **Actions**, choisissez **Augmenter la fin
   renouvellement**, saisissez la **durée en années**, puis **Ajout** (ou **Annuler**).
 

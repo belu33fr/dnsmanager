@@ -33,10 +33,12 @@ final class Renewal
     /**
      * Ajoute des années à la date de renouvellement d'un domaine.
      *
-     * @return string la nouvelle date (AAAA-MM-JJ)
+     * Avance aussi la date d'expiration du domaine (si elle est renseignée) du même nombre d'années.
+     *
+     * @return array{renewal: string, expiration: ?string} nouvelles dates (AAAA-MM-JJ ; expiration null si le domaine n'en a pas)
      * @throws \RuntimeException avec un message lisible si l'opération est impossible
      */
-    public static function addToDomain(int $domainId, int $years): string
+    public static function addToDomain(int $domainId, int $years): array
     {
         global $DB;
 
@@ -64,6 +66,18 @@ final class Renewal
         $new = self::addYears($old, $years);
         $DB->update(self::TABLE, [self::FIELD => $new], ['id' => (int)$row['id']]);
 
+        // Date d'expiration du domaine : avancée du même nombre d'années (l'heure éventuelle est conservée).
+        // Pour un domaine synchronisé, c'est l'hébergeur qui fait foi : la synchro la remplacera par la valeur
+        // réelle (identique une fois le renouvellement fait chez lui).
+        $newExpiration = null;
+        $curExp        = trim((string)($domain->fields['date_expiration'] ?? ''));
+        if ($curExp !== '' && strpos($curExp, '0000') !== 0) {
+            $newExpiration = self::addYears($curExp, $years) . (strlen($curExp) > 10 ? substr($curExp, 10) : '');
+            if (!$domain->update(['id' => $domainId, 'date_expiration' => $newExpiration])) {
+                throw new \RuntimeException(__("Date de renouvellement avancée, mais la date d'expiration n'a pas pu être modifiée.", 'dnsmanager'));
+            }
+        }
+
         // Trace dans l'historique du domaine (le plugin Champs supplémentaires n'en écrit pas ici)
         try {
             \Log::history(
@@ -77,6 +91,6 @@ final class Renewal
             // l'historique est un confort : il ne doit pas faire échouer l'opération
         }
 
-        return $new;
+        return ['renewal' => $new, 'expiration' => $newExpiration !== null ? substr($newExpiration, 0, 10) : null];
     }
 }

@@ -378,7 +378,7 @@ function plugin_dnsmanager_MassiveActions(string $type): array
     if ($type === 'Domain') {
         // Liste des domaines : avancer la date de renouvellement d'un nombre d'années
         $actions[\GlpiPlugin\Dnsmanager\Account::class . \MassiveAction::CLASS_ACTION_SEPARATOR . 'add_renewal_years']
-            = __('Augmenter la fin renouvellement', 'dnsmanager');
+            = "<i class='fa-fw ti ti-calendar-plus'></i>" . __('Augmenter la fin renouvellement', 'dnsmanager');
     }
     return $actions;
     // v3.0.1 — ajouter les champs groupes dans les comptes DNS

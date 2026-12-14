@@ -14,7 +14,7 @@ try {
         throw new \RuntimeException(__('Droit insuffisant sur ce domaine.', 'dnsmanager'));
     }
     $new = Renewal::addToDomain((int)($_POST['domain_id'] ?? 0), (int)($_POST['years'] ?? 0));
-    echo json_encode(['success' => true, 'date' => $new]);
+    echo json_encode(['success' => true, 'date' => $new['renewal'], 'expiration' => $new['expiration']]);
 } catch (\Throwable $e) {
     echo json_encode(['success' => false, 'message' => $e->getMessage()]);
 }

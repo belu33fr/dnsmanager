@@ -733,3 +733,6 @@ msgstr "This domain's renewal date is empty: fill it in first."
 
 msgid "Le bloc « Facturation » n'existe pas."
 msgstr "The \"Facturation\" block does not exist."
+
+msgid "Date de renouvellement avancée, mais la date d'expiration n'a pas pu être modifiée."
+msgstr "Renewal date moved forward, but the expiration date could not be changed."
