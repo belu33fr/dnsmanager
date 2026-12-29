@@ -128,7 +128,7 @@ function plugin_version_dnsmanager(): array
         'homepage'     => 'https://github.com/belu33fr/dnsmanager',
         'bugtracker'   => 'https://github.com/belu33fr/dnsmanager/issues',
         'readme'       => 'https://github.com/belu33fr/dnsmanager/blob/main/docs/user-guide.md',
-        'logo'         => '/plugins/dnsmanager/pics/icon.png',   // fichier : public/pics/icon.png (seul public/ est servi par GLPI 11)
+        // Logo de la tuile : fichier logo.png à la racine du plugin (GLPI 11 le cherche à cet endroit, sans clé 'logo').
         'requirements' => [
             'glpi' => [
                 'min' => PLUGIN_DNSMANAGER_MIN_GLPI,
