@@ -4,7 +4,7 @@
  * DNSManage - Plugin GLPI 11 de gestion DNS multi-provider
  */
 
-define('PLUGIN_DNSMANAGER_VERSION', '3.19.2');
+define('PLUGIN_DNSMANAGER_VERSION', '3.19.3');
 define('PLUGIN_DNSMANAGER_MIN_GLPI', '11.0.0');
 define('PLUGIN_DNSMANAGER_MAX_GLPI', '12.0.0');
 
@@ -128,7 +128,7 @@ function plugin_version_dnsmanager(): array
         'homepage'     => 'https://github.com/belu33fr/dnsmanager',
         'bugtracker'   => 'https://github.com/belu33fr/dnsmanager/issues',
         'readme'       => 'https://github.com/belu33fr/dnsmanager/blob/main/docs/user-guide.md',
-        'logo'         => '/plugins/dnsmanager/pics/icon.png',
+        'logo'         => '/plugins/dnsmanager/pics/icon.png',   // fichier : public/pics/icon.png (seul public/ est servi par GLPI 11)
         'requirements' => [
             'glpi' => [
                 'min' => PLUGIN_DNSMANAGER_MIN_GLPI,
@@ -138,6 +138,8 @@ function plugin_version_dnsmanager(): array
                 'min'  => '8.1',
                 'exts' => ['curl', 'json', 'openssl'],
             ],
+            // Plugins obligatoires (contrôle natif de GLPI, en plus de celui de plugin_dnsmanager_check_prerequisites)
+            'plugins' => ['fields', 'accounts'],
         ],
     ];
 }
