@@ -73,7 +73,7 @@
             '<label class="col-form-label col-xxl-5 text-xxl-end" for="dns-renew-years">' + esc(TXT.label) + '</label>' +
             '<div class="col-xxl-7 d-flex align-items-center gap-2 flex-wrap">' +
                 '<input type="number" id="dns-renew-years" class="form-control" min="1" max="20" step="1" value="1" style="max-width:90px">' +
-                '<button type="button" id="dns-renew-btn" class="btn btn-outline-primary">' +
+                '<button type="button" id="dns-renew-btn" class="btn btn-primary">' +
                     '<i class="ti ti-calendar-plus me-1"></i>' + esc(TXT.button) + '</button>' +
             '</div>' +
             '<div id="dns-renew-msg" class="col-12 mt-2"></div>';
