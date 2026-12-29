@@ -18,6 +18,13 @@ as_web() { sudo -u "$WEB_USER" "$@"; }
 [ -d "$PLUGIN_DIR/.git" ] || { echo "$PLUGIN_DIR n'est pas un dépôt git (bascule initiale non faite)."; exit 1; }
 cd "$PLUGIN_DIR"
 
+# Git refuse un dépôt dont le propriétaire n'est pas l'utilisateur qui l'exécute
+# ("dubious ownership"). Tout le dépôt doit appartenir à l'utilisateur web.
+if [ "$(stat -c %U "$PLUGIN_DIR")" != "$WEB_USER" ]; then
+  echo "Propriétaire inattendu sur $PLUGIN_DIR ($(stat -c %U "$PLUGIN_DIR")) : remise à $WEB_USER."
+  chown -R "$WEB_USER:$WEB_USER" "$PLUGIN_DIR"
+fi
+
 if [ -n "$(as_web git status --porcelain)" ]; then
   echo "Modifications locales détectées dans $PLUGIN_DIR — déploiement refusé :"
   as_web git status --short
