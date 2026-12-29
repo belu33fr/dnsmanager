@@ -10,8 +10,10 @@ Le plugin **DNS Hébergeurs** permet de synchroniser automatiquement les enregis
 
 - GLPI 11.0.0 ou supérieur
 - PHP 8.1+ avec extensions : `curl`, `json`, `openssl`
-- Plugin **Additional Fields** installé et actif
-- Plugin **Accounts** installé et actif (pour les contacts)
+- Plugin **Additional Fields** (« Champs supplémentaires ») installé et actif
+- Plugin **Accounts** (« Comptes ») installé et actif (pour les contacts)
+
+Ces deux plugins sont **obligatoires** : l'installation et l'activation de DNS Hébergeurs sont refusées tant qu'ils ne sont pas actifs. Si l'un d'eux est désactivé ensuite, DNS Hébergeurs est **bloqué** (menu, pages et tâche automatique indisponibles) et un message d'avertissement est affiché aux administrateurs. Réactivez le plugin manquant : DNS Hébergeurs redevient utilisable sans autre action.
 - Clés API valides chez vos hébergeurs DNS
 
 ---

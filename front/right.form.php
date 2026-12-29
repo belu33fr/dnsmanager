@@ -4,6 +4,8 @@ use GlpiPlugin\Dnsmanager\Right;
 
 include('../../../inc/includes.php');
 
+plugin_dnsmanager_requireDependencies();
+
 Session::checkRight('plugin_dnsmanager_config', UPDATE);
 
 if (isset($_POST['update'])) {

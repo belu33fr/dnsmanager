@@ -5,6 +5,8 @@
 
 include('../../../inc/includes.php');
 
+plugin_dnsmanager_requireDependencies();
+
 Session::checkLoginUser();
 // Utiliser 'config' comme les autres pages du plugin
 Session::checkRight('config', READ);

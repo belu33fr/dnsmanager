@@ -736,3 +736,9 @@ msgstr "The \"Facturation\" block does not exist."
 
 msgid "Date de renouvellement avancée, mais la date d'expiration n'a pas pu être modifiée."
 msgstr "Renewal date moved forward, but the expiration date could not be changed."
+
+msgid "DNS Hébergeurs est bloqué : plugins requis non activés : %s."
+msgstr "DNS Hébergeurs is blocked: required plugins not enabled: %s."
+
+msgid "Plugins requis non activés : %s."
+msgstr "Required plugins not enabled: %s."

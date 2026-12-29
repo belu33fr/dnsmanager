@@ -9,6 +9,8 @@ use GlpiPlugin\Dnsmanager\ApiMetrics;
 use GlpiPlugin\Dnsmanager\Synclog;
 
 include('../../../inc/includes.php');
+
+plugin_dnsmanager_requireDependencies();
 set_time_limit(120); // 2 minutes max par requête
 
 Session::checkLoginUser();

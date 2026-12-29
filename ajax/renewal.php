@@ -4,6 +4,8 @@ use GlpiPlugin\Dnsmanager\Renewal;
 
 include('../../../inc/includes.php');
 
+plugin_dnsmanager_requireDependencies();
+
 Session::checkLoginUser();
 header('Content-Type: application/json');
 

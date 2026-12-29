@@ -8,6 +8,8 @@ use GlpiPlugin\Dnsmanager\Right;
 use Glpi\Application\View\TemplateRenderer;
 
 include('../../../inc/includes.php');
+
+plugin_dnsmanager_requireDependencies();
 set_time_limit(120); // 2 minutes max
 
 Session::checkRight('plugin_dnsmanager_sync', UPDATE);

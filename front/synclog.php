@@ -7,6 +7,8 @@ use Html;
 
 include('../../../inc/includes.php');
 
+plugin_dnsmanager_requireDependencies();
+
 // Même droit que celui qui affiche l'entrée du menu (plugin), pas le droit GLPI "config"
 Session::checkRight(Account::$rightname, READ);
 

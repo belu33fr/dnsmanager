@@ -5,6 +5,8 @@ use GlpiPlugin\Dnsmanager\Menu;
 
 include('../../../inc/includes.php');
 
+plugin_dnsmanager_requireDependencies();
+
 Session::checkRight('plugin_dnsmanager_account', READ);
 
 Html::header(

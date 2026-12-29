@@ -735,3 +735,9 @@ msgstr ""
 
 msgid "Date de renouvellement avancée, mais la date d'expiration n'a pas pu être modifiée."
 msgstr ""
+
+msgid "DNS Hébergeurs est bloqué : plugins requis non activés : %s."
+msgstr ""
+
+msgid "Plugins requis non activés : %s."
+msgstr ""

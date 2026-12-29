@@ -6,6 +6,8 @@ use GlpiPlugin\Dnsmanager\Credential;
 
 include('../../../inc/includes.php');
 
+plugin_dnsmanager_requireDependencies();
+
 Session::checkRight('plugin_dnsmanager_account', READ);
 
 $account = new Account();

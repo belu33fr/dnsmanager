@@ -4,7 +4,7 @@
  * DNSManage - Plugin GLPI 11 de gestion DNS multi-provider
  */
 
-define('PLUGIN_DNSMANAGER_VERSION', '3.19.1');
+define('PLUGIN_DNSMANAGER_VERSION', '3.19.2');
 define('PLUGIN_DNSMANAGER_MIN_GLPI', '11.0.0');
 define('PLUGIN_DNSMANAGER_MAX_GLPI', '12.0.0');
 
@@ -25,6 +25,20 @@ function plugin_init_dnsmanager(): void
     $PLUGIN_HOOKS[Hooks::CSRF_COMPLIANT]['dnsmanager'] = true;
 
     if (!Session::getLoginUserID()) {
+        return;
+    }
+
+    // Plugins indispensables (Champs supplémentaires, Comptes) : s'ils ne sont pas actifs,
+    // le plugin est bloqué (ni menu, ni droits, ni tâche, ni onglets) et un administrateur est prévenu.
+    $missing = plugin_dnsmanager_missing_plugins();
+    if ($missing !== []) {
+        if (Session::haveRight('config', UPDATE)) {
+            Session::addMessageAfterRedirect(
+                sprintf(__('DNS Hébergeurs est bloqué : plugins requis non activés : %s.', 'dnsmanager'), implode(', ', $missing)),
+                false,
+                WARNING
+            );
+        }
         return;
     }
 
@@ -138,7 +152,57 @@ function plugin_dnsmanager_check_prerequisites(): bool
         echo "Extension PHP openssl requise.<br/>";
         return false;
     }
+    $missing = plugin_dnsmanager_missing_plugins();
+    if ($missing !== []) {
+        echo sprintf(__('Plugins requis non activés : %s.', 'dnsmanager'), implode(', ', $missing)) . '<br/>';
+        return false;
+    }
     return true;
+}
+
+/**
+ * Plugins GLPI indispensables : répertoire => libellé affiché.
+ */
+function plugin_dnsmanager_required_plugins(): array
+{
+    return [
+        'fields'   => 'Champs supplémentaires',
+        'accounts' => 'Comptes',
+    ];
+}
+
+/**
+ * Libellés des plugins indispensables qui ne sont pas activés (liste vide = tout est en place).
+ */
+function plugin_dnsmanager_missing_plugins(): array
+{
+    $missing = [];
+    foreach (plugin_dnsmanager_required_plugins() as $dir => $label) {
+        if (!\Plugin::isPluginActive($dir)) {
+            $missing[] = $label;
+        }
+    }
+    return $missing;
+}
+
+/**
+ * À appeler en tête de chaque page (front/, ajax/) : refuse le fonctionnement si un plugin
+ * indispensable n'est pas activé, même si l'adresse de la page est saisie directement.
+ */
+function plugin_dnsmanager_requireDependencies(): void
+{
+    $missing = plugin_dnsmanager_missing_plugins();
+    if ($missing === []) {
+        return;
+    }
+    $message = sprintf(__('DNS Hébergeurs est bloqué : plugins requis non activés : %s.', 'dnsmanager'), implode(', ', $missing));
+    if (strpos($_SERVER['SCRIPT_NAME'] ?? '', '/ajax/') !== false) {
+        http_response_code(503);
+        header('Content-Type: application/json');
+        echo json_encode(['success' => false, 'message' => $message]);
+        exit;
+    }
+    Html::displayErrorAndDie($message);
 }
 
 function plugin_dnsmanager_check_config(): bool
